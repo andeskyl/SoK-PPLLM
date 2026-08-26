@@ -1,0 +1,59 @@
+framework,bib_key,route,canonical_venue,V_match
+THE-X,acl/ChenBHDJJZLW22,peer-reviewed,Annual Meeting of the Association for Computational Linguistics,yes
+MPCViT,iccv/ZengLXTLTWH23,peer-reviewed,International Conference on Computer Vision,yes
+Iron,nips/HaoLCXXZ22,peer-reviewed,Neural Information Processing Systems,yes
+Primer,dac/ZhengLJ23,peer-reviewed,Design Automation Conference,yes
+CipherGPT,tdsc/HouLLLLHR26,peer-reviewed,IEEE Transactions on Dependable and Secure Computing,yes
+East,tsc/DingGGLHGZ25,peer-reviewed,IEEE Transactions on Services Computing,yes
+PriViT,tmlr/DhyaniMYCJGRH24,peer-reviewed,Transactions on Machine Learning Research,yes
+BumbleBee,ndss/LuHGLLHRWC25,peer-reviewed,Network and Distributed System Security Symposium,yes
+BOLT,sp/PangZMZS24,peer-reviewed,IEEE Symposium on Security and Privacy,yes
+CipherFormer,cscwd/WangK24,peer-reviewed,Computer Supported Cooperative Work in Design,yes
+PPML-Quantized,ndss/LuZZR25,peer-reviewed,Network and Distributed System Security Symposium,yes
+SecureGPT,tifs/ZengHFYL24,peer-reviewed,IEEE Transactions on Information Forensics and Security,yes
+Nimbus,nips/LiYTLWWYZZGL24,peer-reviewed,Neural Information Processing Systems,yes
+PrivCirNet,nips/XuWW024,peer-reviewed,Neural Information Processing Systems,yes
+FastLMPI,tifs/ChenTLZSW25,peer-reviewed,IEEE Transactions on Information Forensics and Security,yes
+MPCache,nips/ZengDZMTWL25,peer-reviewed,Neural Information Processing Systems,yes
+CipherPrune,iclr/ZhangXZXZJL25,peer-reviewed,International Conference on Learning Representations,yes
+Post,icml/LiGYFLYLG25,peer-reviewed,International Conference on Machine Learning,yes
+BLB,uss/XuLYCLWL25,peer-reviewed,USENIX Security Symposium,yes
+PrivTF,tnse/PengXZHLHZ25,peer-reviewed,IEEE Transactions on Network Science and Engineering,yes
+CryptoMoE,nips/ZhouXHWL25,peer-reviewed,Neural Information Processing Systems,yes
+SecMoE,aaai/ShenCYZZJ26,peer-reviewed,AAAI Conference on Artificial Intelligence,yes
+PCFormer,aaai/ZengPZZWYWW26,peer-reviewed,AAAI Conference on Artificial Intelligence,yes
+SecViT,www/PangFLLXZWZ26,peer-reviewed,The Web Conference,yes
+SMASH,uss/LvZZWZXLC26,peer-reviewed,USENIX Security Symposium,yes
+PolyTransformer,icml/ZimermanBDESW24,peer-reviewed,International Conference on Machine Learning,yes
+NEXUS,ndss/ZhangYHCLWHLRY25,peer-reviewed,Network and Distributed System Security Symposium,yes
+Rovida--Leporati,codaspy/RovidaL24,peer-reviewed,International Workshop on Security and Privacy Analytics,yes
+Powerformer,acl/ParkLL25,peer-reviewed,Annual Meeting of the Association for Computational Linguistics,yes
+Rho~\etal,iclr/RhoKPKCCR25,peer-reviewed,International Conference on Learning Representations,yes
+THOR,ccs/MoonYJK25,peer-reviewed,ACM Conference on Computer and Communications Security,yes
+EncryptedLLM,icml/CastroEAPV25,peer-reviewed,International Conference on Machine Learning,yes
+MOAI,iclr/ZhangWSHZWDL26,peer-reviewed,International Conference on Learning Representations,yes
+Euston,sp/GaoFLLLW26,peer-reviewed,IEEE Symposium on Security and Privacy,yes
+MPCFormer,iclr/LiSWGXZ23,peer-reviewed,International Conference on Learning Representations,yes
+RNA-ViT,iccad/ChenZKLB23,peer-reviewed,International Conference on Computer-Aided Design,yes
+MERGE,aaai/LiangWZXZXBZ24,peer-reviewed,AAAI Conference on Artificial Intelligence,yes
+SIGMA,popets/GuptaJMCGPS24,peer-reviewed,Proceedings on Privacy Enhancing Technologies,yes
+SAL-ViT,iccv/ZhangCKLB23,peer-reviewed,International Conference on Computer Vision,yes
+SecFormer,acl/LuoZZMWYX24,peer-reviewed,Annual Meeting of the Association for Computational Linguistics,yes
+SHAFT,ndss/KeiC25,peer-reviewed,Network and Distributed System Security Symposium,yes
+Fission,cns/UgurbilMSCVS25,peer-reviewed,IEEE Conference on Communications and Network Security,yes
+SHARK,sp/GuptaCGKS25,peer-reviewed,IEEE Symposium on Security and Privacy,yes
+Comet,sp/YanZGZCWWMH25,peer-reviewed,IEEE Symposium on Security and Privacy,yes
+CryptPEFT,ndss/XiaWWZJMH26,peer-reviewed,Network and Distributed System Security Symposium,yes
+SOAL,iclr/ZhaoF26,peer-reviewed,International Conference on Learning Representations,yes
+FuseFSS,icml/MaLS26,peer-reviewed,International Conference on Machine Learning,yes
+PUMA,sands/DongLZWZTHHWC25,peer-reviewed,Security and Safety,yes
+Privformer,eurosp/AkimotoFAS23,peer-reviewed,IEEE European Symposium on Security and Privacy,yes
+Ditto,icml/WuFZMTW24,peer-reviewed,International Conference on Machine Learning,yes
+Mosformer,ccs/ChengXSFQSZ25,peer-reviewed,ACM Conference on Computer and Communications Security,yes
+PrivMLLM,icnp/XueLLSF25,peer-reviewed,International Conference on Network Protocols,yes
+Liu--Liu,corr/abs-2305-18396,preprint,arXiv/corr,preprint-supplement
+ENSI,corr/abs-2509-09424,preprint,arXiv/corr,preprint-supplement
+Cachemir,corr/abs-2602-11470,preprint,arXiv/corr,preprint-supplement
+PermLLM,corr/abs-2405-18744,preprint,arXiv/corr,preprint-supplement
+Marill,corr/abs-2408-03561,preprint,arXiv/corr,preprint-supplement
+Lu~\etal,corr/abs-2508-01636,preprint,arXiv/corr,preprint-supplement

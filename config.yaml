@@ -1,0 +1,198 @@
+# Reproducible corpus-discovery configuration for the SoK.
+#
+# The counted corpus is intentionally scoped to a frozen publication universe.
+# Venue/source provenance is therefore part of eligibility (predicate V), not
+# merely a discovery convenience.
+#
+# IMPORTANT:
+# - current_revision reproduces the current manuscript snapshot whose
+#   literature-selection appendix uses 2026-06-30.
+# - rebuttal_freeze reproduces the earlier pre-submission promise
+#   2026-03-31. FuseFSS (arXiv:2606.09551) is outside that earlier freeze.
+default_freeze: current_revision
+
+freezes:
+  current_revision:
+    start: "2022-01-01"
+    cutoff: "2026-06-30"
+  rebuttal_freeze:
+    start: "2022-01-01"
+    cutoff: "2026-03-31"
+
+# Frozen primary publication universe.
+#
+# A peer-reviewed paper qualifies for V only if its venue matches this list.
+# Public preprints have a separate supplementation route (see README and
+# 02_supplement.py). Peer-reviewed works outside this list remain contextual
+# literature rather than separate counted framework entries.
+#
+# The list is deliberately positive/allowlist based. It is not an author-,
+# institution-, citation-, or paper-by-paper prestige judgment.
+#
+# Matching semantics (implemented in common.py):
+# - full venue names use one-way containment so strings such as
+#   "Proceedings of the <full venue name>" are accepted;
+# - short/acronym aliases (e.g., ICML, NDSS, AAAI) are exact-match only;
+# - reverse substring matching is forbidden.
+# This prevents workshop names and generic metadata strings from acquiring V=1
+# merely because they contain a conference acronym or are substrings of an
+# allowlisted venue.
+primary_venues:
+  security_privacy:
+    - "IEEE Symposium on Security and Privacy"
+    - "Symposium on Security and Privacy"
+    - "USENIX Security Symposium"
+    - "USENIX Security"
+    - "ACM Conference on Computer and Communications Security"
+    - "Computer and Communications Security"
+    - "Network and Distributed System Security Symposium"
+    - "NDSS"
+    - "IEEE European Symposium on Security and Privacy"
+    - "EuroS&P"
+    - "Privacy Enhancing Technologies Symposium"
+    - "Proceedings on Privacy Enhancing Technologies"
+    - "PETS"
+    - "PoPETs"
+    - "IEEE Transactions on Dependable and Secure Computing"
+    - "IEEE Transactions on Information Forensics and Security"
+    - "Security and Safety"
+    - "IEEE Conference on Communications and Network Security"
+    - "CNS"
+    - "International Workshop on Security and Privacy Analytics"
+    - "IWSPA"
+  ai_ml_nlp_cv:
+    - "Transactions on Machine Learning Research"
+    - "TMLR"
+    - "Neural Information Processing Systems"
+    - "NeurIPS"
+    - "International Conference on Machine Learning"
+    - "ICML"
+    - "International Conference on Learning Representations"
+    - "ICLR"
+    - "AAAI Conference on Artificial Intelligence"
+    - "AAAI"
+    - "Annual Meeting of the Association for Computational Linguistics"
+    - "ACL"
+    - "International Conference on Computer Vision"
+    - "ICCV"
+    - "The Web Conference"
+    - "WWW"
+  systems_architecture:
+    - "Design Automation Conference"
+    - "DAC"
+    - "International Conference on Computer-Aided Design"
+    - "ICCAD"
+    - "Operating Systems Design and Implementation"
+    - "OSDI"
+    - "Symposium on Operating Systems Principles"
+    - "SOSP"
+    - "Networked Systems Design and Implementation"
+    - "NSDI"
+    - "USENIX Annual Technical Conference"
+    - "USENIX ATC"
+    - "Architectural Support for Programming Languages and Operating Systems"
+    - "ASPLOS"
+    - "International Symposium on Microarchitecture"
+    - "MICRO"
+    - "High Performance Computer Architecture"
+    - "HPCA"
+    - "International Symposium on Computer Architecture"
+    - "ISCA"
+    - "International Symposium on Performance Analysis of Systems and Software"
+    - "ISPASS"
+    - "International Conference on Network Protocols"
+    - "ICNP"
+    - "IEEE Transactions on Services Computing"
+    - "IEEE Transactions on Network Science and Engineering"
+    - "Computer Supported Cooperative Work in Design"
+    - "CSCWD"
+
+# Explicit examples of broad-scope venues outside the primary universe.
+# This list is documentary/diagnostic: the positive primary_venues allowlist is
+# the actual eligibility boundary. Keeping examples here makes route decisions
+# human-auditable and guards against accidentally treating them as primary.
+context_only_venue_examples:
+  - "IEEE Access"
+
+# High-recall combinations. OpenAlex searches title/abstract/metadata; DBLP is
+# mainly title/metadata. We intentionally use several formulations rather than
+# one giant AND query.
+queries:
+  - "transformer private inference"
+  - "transformer privacy preserving inference"
+  - "transformer privacy-preserving inference"
+  - "transformer secure inference"
+  - "transformer encrypted inference"
+  - "transformer homomorphic encryption"
+  - "transformer fully homomorphic encryption"
+  - "transformer multi party computation"
+  - "transformer multiparty computation"
+  - "transformer MPC"
+  - "transformer secret sharing"
+  - "large language model private inference"
+  - "LLM private inference"
+  - "LLM secure inference"
+  - "LLM homomorphic encryption"
+  - "LLM MPC"
+  - "GPT private inference"
+  - "GPT secure inference"
+  - "BERT private inference"
+  - "BERT secure inference"
+  - "BERT homomorphic encryption"
+  - "LLaMA private inference"
+  - "ViT private inference"
+  - "vision transformer private inference"
+  - "vision transformer secure inference"
+  - "vision transformer MPC"
+  - "vision transformer homomorphic encryption"
+  - "privacy preserving transformer"
+  - "privacy-preserving transformer"
+
+# Concurrent surveys / SoKs are supplementary discovery seeds.
+survey_seeds:
+  - "SoK: Private Transformer-based Model Inference"
+  - "Private Transformer Inference in MLaaS: A Survey"
+  - "SoK: Connecting the Dots in Privacy-Preserving ML"
+  - "Privacy-Preserving LLM Inference in Practice: A Comparative Survey of Techniques, Trade-offs, and Deployability"
+  - "SoK: Cryptographic Neural-Network Computation"
+
+# A lexical prefilter is used only to keep citation tracing manageable.
+# It is NOT the scientific eligibility test.
+prefilter:
+  transformer_terms:
+    - "transformer"
+    - "bert"
+    - "gpt"
+    - "llm"
+    - "large language model"
+    - "llama"
+    - "vit"
+    - "vision transformer"
+    - "mixture of experts"
+    - "moe"
+  privacy_crypto_terms:
+    - "private inference"
+    - "privacy-preserving"
+    - "privacy preserving"
+    - "secure inference"
+    - "encrypted inference"
+    - "homomorphic"
+    - "multiparty computation"
+    - "multi-party computation"
+    - "mpc"
+    - "secret sharing"
+    - "function secret sharing"
+    - "garbled circuit"
+    - "oblivious transfer"
+
+network:
+  timeout_seconds: 30
+  sleep_seconds: 0.12
+  openalex_per_page: 100
+  dblp_hits: 1000
+  max_trace_seeds: 120
+  max_backward_refs_per_seed: 250
+  max_forward_citations_per_seed: 250
+
+# Optional: set OPENALEX_API_KEY in the environment. The scripts do not scrape
+# Google Scholar and do not require IEEE Xplore credentials.

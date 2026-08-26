@@ -1,0 +1,59 @@
+canonical_name,canonical_title,doi,arxiv_id,snapshot_status
+THE-X,Privacy-preserving transformer inference with homomorphic encryption,,,current_table5
+MPCViT,Searching for accurate and efficient MPC-friendly vision transformer with heterogeneous attention,,,current_table5
+Iron,Private inference on transformers,,,current_table5
+Primer,Fast private transformer inference on encrypted data,,,current_table5
+Liu–Liu,LLMs can understand encrypted prompt: Towards privacy-computing friendly transformers,,2305.18396,current_table5
+CipherGPT,Secure two-party GPT inference,,,current_table5
+East,Efficient and accurate secure inference framework for transformer,,,current_table5
+BumbleBee,Secure two-party inference framework for large transformers,,,current_table5
+BOLT,"Privacy-preserving, accurate and efficient inference for transformers",,,current_table5
+CipherFormer,Efficient transformer private inference with low round complexity,,,current_table5
+PPML-Quantized,A new PPML paradigm for quantized models,,,current_table5
+SecureGPT,A framework for multi-party privacy-preserving transformer inference in GPT,,,current_table5
+Nimbus,Secure and efficient two-party inference for transformers,,,current_table5
+PrivCirNet,PrivCirNet: Efficient private inference via block circulant transformation,10.52202/079017-3550,2405.14569,current_table5;boundary_positive
+FastLMPI,Accelerating private large transformers inference through fine-grained collaborative computation,,,current_table5
+MPCache,MPC-friendly KV cache eviction for efficient private large language model inference,,,current_table5
+CipherPrune,CipherPrune: Efficient and scalable private transformer inference,,,current_table5
+Post,An efficient private GPT never autoregressively decodes,,,current_table5
+BLB,Breaking the layer barrier: Remodeling private transformer inference with hybrid CKKS and MPC,,,current_table5
+PrivTF,PrivTF: Efficient and privacy-preserving transformer inference with optimized protocols for secure NLP,,,current_table5
+CryptoMoE,CryptoMoE: Privacy-preserving and scalable mixture of experts inference via balanced expert routing,,,current_table5
+SecMoE,SecMoE: Communication-efficient secure MoE inference via select-then-compute,,,current_table5
+PCFormer,PCFormer: Accelerating privacy-preserving transformer inference by partition and combination,,,current_table5
+SecViT,Privacy-friendly adaptation of vision transformers for communication and latency-efficient private inference,,,current_table5
+SMASH,SMASH: Scalable maliciously secure hybrid multi-party computation framework for privacy-preserving large language models,,,current_table5
+PolyTransformer,Converting transformers to polynomial form for secure inference over homomorphic encryption,,,current_table5
+NEXUS,Secure transformer inference made non-interactive,,,current_table5
+Rovida–Leporati,Transformer-based language models and homomorphic encryption: An intersection with BERT-tiny,,,current_table5
+Powerformer,Powerformer: Efficient and high-accuracy privacy-preserving language model with homomorphic encryption,,,current_table5
+Rho et al.,Encryption-friendly LLM architecture,,,current_table5
+THOR,THOR: Secure transformer inference with homomorphic encryption,,,current_table5
+EncryptedLLM,EncryptedLLM: Privacy-preserving large language model inference via GPU-accelerated fully homomorphic encryption,,,current_table5
+MOAI,MOAI: Module-optimizing architecture for non-interactive secure transformer inference,,,current_table5
+ENSI,ENSI: Efficient non-interactive secure inference for large language models,,2509.09424,current_table5
+Cachemir,Cachemir: Fully homomorphic encrypted inference of generative large language model with KV cache,,2602.11470,current_table5
+Euston,Euston: Efficient and user-friendly secure transformer inference with non-interactivity,,,current_table5
+MPCFormer,"MPCFormer: Fast, performant and private transformer inference with MPC",,,current_table5
+RNA-ViT,RNA-ViT: Reduced-dimension approximate normalized attention vision transformers for latency efficient private inference,,,current_table5
+MERGE,MERGE: Fast private text generation,,,current_table5
+SIGMA,SIGMA: Secure GPT inference with function secret sharing,,,current_table5
+SAL-ViT,SAL-ViT: Towards latency efficient private inference on ViT using selective attention search with a learnable softmax approximation,,,current_table5
+SecFormer,SecFormer: Fast and accurate privacy-preserving inference for transformer models via SMPC,,,current_table5
+PermLLM,PermLLM: Private inference of large language models within 3 seconds under WAN,,2405.18744,current_table5
+Marill,MPC-minimized secure LLM inference,,2408.03561,current_table5
+SHAFT,"SHAFT: Secure, handy, accurate, and fast transformer inference",,,current_table5
+Fission,Fission: Distributed privacy-preserving large language model inference,,,current_table5
+SHARK,SHARK: Actively Secure Inference Using Function Secret Sharing,,2504.15422,current_table5
+Comet,Comet: Accelerating private inference for large language model by predicting activation sparsity,,,current_table5
+CryptPEFT,CryptPEFT: Efficient and private neural network inference via parameter-efficient fine-tuning,,,current_table5
+SOAL,Secure outlier-aware large language model inference,,,current_table5
+FuseFSS,FuseFSS: Efficient secure LLM inference with function secret sharing,,2606.09551,current_table5;post_rebuttal_freeze
+PUMA,PUMA: Secure inference of LLaMA-7B in five minutes,,,current_table5
+Privformer,Privformer: Privacy-preserving transformer with MPC,,,current_table5
+Ditto,Ditto: Quantization-aware secure inference of transformers upon MPC,,,current_table5
+Lu et al.,Privacy-preserving inference for quantized BERT models,,2508.01636,current_table5
+Mosformer,Mosformer: Maliciously secure three-party inference framework for large transformers,,,current_table5
+PrivMLLM,PrivMLLM: Efficient three-party multimodal large language model secure inference supported prompt privacy,,,current_table5
+PriViT,PriViT: Vision Transformers for Fast Private Inference,,2310.04604,current_table5;boundary_positive

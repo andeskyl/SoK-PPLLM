@@ -1,0 +1,7 @@
+canonical_name,V,C,T,I,A,D,decision,rationale
+PriViT,yes,yes,yes,yes,yes,yes,include,"Integrated MPC ViT inference with learned selective replacement during training. Conceptually close to MPCViT, but it materially adapts the crypto-ML architecture; similarity affects analytical emphasis, not publication-route eligibility."
+PrivCirNet,yes,yes,yes,yes,yes,yes,include,HE-based protocol/network co-design; block-circulant weights are integrated and evaluated on ViT.
+PPML-Quantized,yes,yes,yes,yes,yes,yes,include,"Underlying PPML idea is generic, but transformer private inference is substantively instantiated/evaluated; transformer-specific invention is not required."
+FastQuery,yes,yes,yes,no,yes,yes,context-only,"Private embedding-table query component relevant to LLM inference, but not an integrated and distinguishable transformer private-inference framework under the corpus unit."
+SHARK,yes,yes,yes,yes,yes,yes,include,Primary-venue work; provides an integrated actively secure FSS inference framework and evaluates the resulting system on transformer inference.
+PPTIF,no,not-screened,not-screened,not-screened,not-screened,yes,context-only,"IEEE Access is outside the frozen primary venue universe. Under V, peer-reviewed works outside that universe remain contextual; no paper-specific I adjudication is required."

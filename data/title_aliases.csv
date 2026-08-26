@@ -1,0 +1,9 @@
+canonical_name,title_alias
+PriViT,PriViT: Vision Transformers for Fast Private Inference
+PriViT,PriViT: Vision Transformers for Private Inference
+PrivCirNet,PrivCirNet: Efficient Private Inference via Block Circulant Transformation
+Rho et al.,Encryption-Friendly LLM Architecture
+Marill,MPC-Minimized Secure LLM Inference
+Post,An Efficient Private GPT Never Autoregressively Decodes
+Liu–Liu,LLMs Can Understand Encrypted Prompt: Towards Privacy-Computing Friendly Transformers
+SHARK,SHARK: Actively Secure Inference Using Function Secret Sharing

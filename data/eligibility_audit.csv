@@ -1,0 +1,60 @@
+canonical_name,V,C,T,I,A,D,decision,reviewer,evidence,notes
+THE-X,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+MPCViT,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Iron,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Primer,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Liu–Liu,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+CipherGPT,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+East,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+BumbleBee,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+BOLT,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+CipherFormer,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+PPML-Quantized,yes,yes,yes,yes,yes,yes,include,,"Underlying PPML idea is generic, but transformer private inference is substantively instantiated/evaluated; transformer-specific invention is not required.",Boundary case adjudicated
+SecureGPT,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Nimbus,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+PrivCirNet,yes,yes,yes,yes,yes,yes,include,,HE-based protocol/network co-design; block-circulant weights are integrated and evaluated on ViT.,Boundary case adjudicated
+FastLMPI,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+MPCache,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+CipherPrune,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Post,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+BLB,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+PrivTF,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+CryptoMoE,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+SecMoE,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+PCFormer,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+SecViT,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+SMASH,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+PolyTransformer,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+NEXUS,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Rovida–Leporati,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Powerformer,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Rho et al.,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+THOR,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+EncryptedLLM,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+MOAI,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+ENSI,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Cachemir,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Euston,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+MPCFormer,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+RNA-ViT,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+MERGE,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+SIGMA,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+SAL-ViT,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+SecFormer,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+PermLLM,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Marill,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+SHAFT,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Fission,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Comet,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+CryptPEFT,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+SOAL,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+FuseFSS,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+PUMA,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Privformer,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Ditto,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Lu et al.,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+Mosformer,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+PrivMLLM,,,,,,,TODO,,,Current manuscript incumbent; must be re-screened under the new rule rather than grandfathered.
+PriViT,yes,yes,yes,yes,yes,yes,include,,"Integrated MPC ViT inference with learned per-operation switching/Taylorization. Conceptually close to MPCViT/MPCViT+, but it defines a distinguishable private-inference architecture rather than merely evaluating or retuning MPCViT; similarity affects analytical emphasis, not eligibility.",Boundary case adjudicated
+SHARK,yes,yes,yes,yes,yes,yes,include,,Primary-venue actively secure FSS framework with transformer evaluation.,Boundary/publication-route case adjudicated
+PPTIF,no,not-screened,not-screened,not-screened,not-screened,yes,context-only,,"Published in IEEE Access, which is outside the frozen primary venue universe.",Excluded by V; no technical eligibility adjudication needed
