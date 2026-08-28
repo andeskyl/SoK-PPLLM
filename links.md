@@ -1,4 +1,4 @@
-# SoK: A Transformer-Centric View of Cryptographic Private Inference
+# Private Transformer Framework Links
 This file contains links to the papers and source code for the frameworks included in our SoK.
 
 ## 2PC Interactive
