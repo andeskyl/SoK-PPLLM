@@ -17,11 +17,14 @@ def main():
     records = []
     for q in cfg["queries"]:
         for w in iter_openalex_search(q, start, cutoff, cfg):
-            records.append(annotate_route(openalex_record(w, f"base_query:openalex:{q}"), cfg))
+            if w.get("relevance_score") > 3.0:
+                records.append(annotate_route(openalex_record(w, f"base_query:openalex:{q}"), cfg))
 
+        """
         # DBLP is chiefly title/metadata search; it complements OpenAlex.
         for info in iter_dblp_search(q, sy, ey, cfg):
             records.append(annotate_route(dblp_record(info, f"base_query:dblp:{q}"), cfg))
+        """
 
     # Preserve every raw hit for auditability, but split the route immediately.
     # Only primary-venue hits form the base census. Public preprints enter the
@@ -32,7 +35,7 @@ def main():
 
     base = [r for r in records if r["publication_route"] == "primary_peer_reviewed"]
     preprints = [r for r in records if r["publication_route"] == "preprint_supplement"]
-    context = [r for r in records if r["V"] == "no"]
+    context = [r for r in records if r["R"] == "no"]
     write_records(ART / "01_base_candidates.csv", base)
     write_records(ART / "01_preprint_supplement_candidates.csv", preprints)
     write_records(ART / "01_outside_primary_context.csv", context)

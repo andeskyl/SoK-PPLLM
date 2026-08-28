@@ -41,7 +41,7 @@ def main():
                 records.append(r)
 
     # (B) One-hop backward/forward citation tracing from high-recall base hits.
-    base = read_records(ART / "01_base_raw.csv")
+    base = read_records(ART / "01_base_candidates.csv")
     traced = 0
     seen_openalex = set()
     for b in base:
@@ -84,8 +84,8 @@ def main():
 
     out = ART / "02_supplement_raw.csv"
     write_records(out, records)
-    admissible = [r for r in records if r.get("V") == "yes"]
-    context = [r for r in records if r.get("V") == "no"]
+    admissible = [r for r in records if r.get("R") == "yes"]
+    context = [r for r in records if r.get("R") == "no"]
     write_records(ART / "02_supplement_admissible.csv", admissible)
     write_records(ART / "02_supplement_outside_primary_context.csv", context)
     (ART / "02_supplement_manifest.json").write_text(

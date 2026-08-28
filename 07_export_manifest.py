@@ -12,10 +12,10 @@ def main():
         "context_only_venue_examples": cfg.get("context_only_venue_examples", []),
         "queries": cfg["queries"],
         "survey_seeds": cfg["survey_seeds"],
-        "eligibility_predicate": "V AND C AND T AND I AND A AND D",
-        "V_rule": {
+        "eligibility_predicate": "C AND R AND A AND F AND T AND S",
+        "R_rule": {
             "primary_peer_reviewed": "eligible publication route",
-            "preprint_supplement": "eligible publication route subject to C/T/I/A/D",
+            "preprint_supplement": "eligible publication route subject to CRAFT",
             "outside_primary_context": "context-only",
             "outside_primary_or_unknown": "context-only",
         },

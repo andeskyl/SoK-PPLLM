@@ -41,7 +41,7 @@ def main():
     write_dedup(ART / "03_candidates_dedup.csv", candidates)
 
     # Outside-primary records are preserved, deduplicated, and auditable, but
-    # they never enter C/T/I/A/D screening because V=no already makes E false.
+    # they never enter CAFTS screening because R=no already makes E false.
     context_records = (
         read_records(ART / "01_outside_primary_context.csv")
         + read_records(ART / "02_supplement_outside_primary_context.csv")

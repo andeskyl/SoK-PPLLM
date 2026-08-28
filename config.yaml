@@ -21,7 +21,7 @@ freezes:
 
 # Frozen primary publication universe.
 #
-# A peer-reviewed paper qualifies for V only if its venue matches this list.
+# A peer-reviewed paper qualifies for R only if its venue matches this list.
 # Public preprints have a separate supplementation route (see README and
 # 02_supplement.py). Peer-reviewed works outside this list remain contextual
 # literature rather than separate counted framework entries.
@@ -34,7 +34,7 @@ freezes:
 #   "Proceedings of the <full venue name>" are accepted;
 # - short/acronym aliases (e.g., ICML, NDSS, AAAI) are exact-match only;
 # - reverse substring matching is forbidden.
-# This prevents workshop names and generic metadata strings from acquiring V=1
+# This prevents workshop names and generic metadata strings from acquiring R=1
 # merely because they contain a conference acronym or are substrings of an
 # allowlisted venue.
 primary_venues:
@@ -75,7 +75,7 @@ primary_venues:
     - "ACL"
     - "International Conference on Computer Vision"
     - "ICCV"
-    - "The Web Conference"
+    - "ACM Web Conference"
     - "WWW"
   systems_architecture:
     - "Design Automation Conference"
@@ -100,6 +100,8 @@ primary_venues:
     - "ISCA"
     - "International Symposium on Performance Analysis of Systems and Software"
     - "ISPASS"
+    - International Symposium on Reliable Distributed Systems
+    - "SRDS"
     - "International Conference on Network Protocols"
     - "ICNP"
     - "IEEE Transactions on Services Computing"
@@ -118,35 +120,22 @@ context_only_venue_examples:
 # mainly title/metadata. We intentionally use several formulations rather than
 # one giant AND query.
 queries:
-  - "transformer private inference"
-  - "transformer privacy preserving inference"
-  - "transformer privacy-preserving inference"
-  - "transformer secure inference"
-  - "transformer encrypted inference"
-  - "transformer homomorphic encryption"
-  - "transformer fully homomorphic encryption"
-  - "transformer multi party computation"
-  - "transformer multiparty computation"
-  - "transformer MPC"
-  - "transformer secret sharing"
-  - "large language model private inference"
-  - "LLM private inference"
-  - "LLM secure inference"
-  - "LLM homomorphic encryption"
-  - "LLM MPC"
-  - "GPT private inference"
-  - "GPT secure inference"
-  - "BERT private inference"
-  - "BERT secure inference"
-  - "BERT homomorphic encryption"
-  - "LLaMA private inference"
-  - "ViT private inference"
-  - "vision transformer private inference"
-  - "vision transformer secure inference"
-  - "vision transformer MPC"
-  - "vision transformer homomorphic encryption"
-  - "privacy preserving transformer"
-  - "privacy-preserving transformer"
+  - 'MPC inference large language model'
+  - 'MPC inference transformer'
+  - 'homomorphic encryption inference large language model'
+  - 'homomorphic encryption inference transformer'
+  - 'homomorphic encryption privacy-preserving language model'
+  - 'private inference large language model'
+  - 'private inference transformer'
+  - 'privacy-preserving inference transformer'
+  - 'privacy-preserving inference BERT'
+  - 'privacy-preserving inference GPT'
+  - 'PPML inference large language model'
+  - 'PPML inference transformer'
+  - 'secure inference large language model'
+  - 'secure inference transformer'
+  - 'secure inference BERT'
+  - 'secure inference GPT'
 
 # Concurrent surveys / SoKs are supplementary discovery seeds.
 survey_seeds:
@@ -196,3 +185,4 @@ network:
 
 # Optional: set OPENALEX_API_KEY in the environment. The scripts do not scrape
 # Google Scholar and do not require IEEE Xplore credentials.
+OPENALEX_API_KEY: [YOUR_API_KEY]

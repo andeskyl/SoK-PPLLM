@@ -23,31 +23,31 @@ def main():
             row["canonical_name"] = name
             row["snapshot_status"] = snapshot[name]["snapshot_status"]
             if name in boundary:
-                for k in ("V","C","T","I","A","D","decision","rationale"):
+                for k in ("R","C","A","F","T","S","decision","rationale"):
                     row[k] = boundary[name].get(k, "")
             else:
                 # V is mechanically determined by the publication route.
-                row["V"] = c.get("V", "")
-                for k in ("C","T","I","A","D"):
+                row["R"] = c.get("R", "")
+                for k in ("C","A","F","T","S"):
                     row[k] = ""
                 row["decision"] = "TODO"
-                row["rationale"] = "Incumbent must be re-screened under C/T/I/A/D; no grandfathering."
+                row["rationale"] = "Incumbent must be re-screened under CAFTS; no grandfathering."
             matched.append(row)
         else:
             row = dict(c)
             row.update({
                 "canonical_name":"",
                 "snapshot_status":"",
-                "V": c.get("V", ""),
-                "C":"","T":"","I":"","A":"","D":"",
+                "R": c.get("R", ""),
+                "C":"","A":"","F":"","T":"","S":"",
                 "decision":"TODO",
-                "rationale":"Admissible-route live candidate; human C/T/I/A/D screening required, including material-distinctness assessment under I."
+                "rationale":"Admissible-route live candidate; human CAFTS screening required, including material-distinctness assessment under F."
             })
             new.append(row)
 
     fields = FIELDS + [
         "matched_snapshot_name","snapshot_match_score","canonical_name",
-        "snapshot_status","C","T","I","A","D","decision","rationale"
+        "snapshot_status","C","A","F","T","S","decision","rationale"
     ]
     for path, rows in [
         (ART / "04_matched_snapshot_candidates.csv", matched),
@@ -60,7 +60,7 @@ def main():
 
     print(f"Matched snapshot candidates: {len(matched)}")
     print(f"New admissible-route review candidates: {len(new)}")
-    print("Outside-primary peer-reviewed/unknown works are retained separately as context and are not sent to C/T/I/A/D screening.")
+    print("Outside-primary peer-reviewed/unknown works are retained separately as context and are not sent to CAFTS screening.")
 
 if __name__ == "__main__":
     main()

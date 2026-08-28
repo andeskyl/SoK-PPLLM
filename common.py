@@ -52,8 +52,9 @@ def reconstruct_abstract(inv):
 
 def venue_of_openalex(w):
     loc = w.get("primary_location") or {}
-    src = loc.get("source") or {}
-    return src.get("display_name") or ""
+    return loc.get("raw_source_name") or ""
+    #src = loc.get("source") or {}
+    #return src.get("display_name") or ""
 
 def ids_of_openalex(w):
     ids = w.get("ids") or {}
@@ -137,14 +138,14 @@ def publication_route(r, cfg) -> str:
         return "outside_primary_context"
     return "outside_primary_or_unknown"
 
-def v_eligible(r, cfg) -> bool:
+def r_eligible(r, cfg) -> bool:
     return publication_route(r, cfg) in {"primary_peer_reviewed", "preprint_supplement"}
 
 def annotate_route(r, cfg):
     out = dict(r)
     out["primary_venue"] = "yes" if primary_venue(out.get("venue", ""), cfg) else "no"
     out["publication_route"] = publication_route(out, cfg)
-    out["V"] = "yes" if v_eligible(out, cfg) else "no"
+    out["R"] = "yes" if r_eligible(out, cfg) else "no"
     return out
 
 def lexical_relevant(title: str, abstract: str, cfg) -> bool:
@@ -170,7 +171,9 @@ def cached_get(url, params=None, timeout=30, sleep=0.0):
 
 def openalex_params(cfg):
     p = {}
-    key = os.environ.get("OPENALEX_API_KEY")
+    key = None
+    # TODO: Uncomment the code below to use your OpenAlex API key
+    # key = cfg["OPENALEX_API_KEY"]
     if key:
         p["api_key"] = key
     return p
@@ -180,7 +183,7 @@ def iter_openalex_search(query, start, cutoff, cfg):
     cursor = "*"
     while cursor:
         params = {
-            "search": query,
+            "search.title_and_abstract": query,
             "filter": f"from_publication_date:{start},to_publication_date:{cutoff}",
             "per_page": net["openalex_per_page"],
             "cursor": cursor,
@@ -199,7 +202,7 @@ def iter_openalex_search(query, start, cutoff, cfg):
             break
 
 def openalex_resolve_title(title, cfg):
-    params = {"search": title, "per_page": 10, **openalex_params(cfg)}
+    params = {"search.title": title, "per_page": 10, **openalex_params(cfg)}
     data = cached_get(
         "https://api.openalex.org/works",
         params=params,
@@ -308,7 +311,7 @@ def dblp_record(info, provenance):
 FIELDS = [
     "record_id","source_api","title","year","publication_date","venue",
     "doi","arxiv_id","abstract","url","provenance","primary_venue",
-    "publication_route","V"
+    "publication_route","R"
 ]
 
 def write_records(path: Path, records):

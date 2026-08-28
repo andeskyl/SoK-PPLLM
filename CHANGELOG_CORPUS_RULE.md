@@ -1,6 +1,6 @@
 Corpus reproduction revision
 
-- Added V to the eligibility predicate: E = V ∧ C ∧ T ∧ I ∧ A ∧ D.
+- Added R to the eligibility predicate: E = C ∧ R ∧ A ∧ F ∧ T ∧ S.
 - Converted primary_venues from a discovery-only list into the frozen
   peer-reviewed publication universe.
 - Added journal/workshop aliases needed by current counted frameworks.
@@ -8,8 +8,8 @@ Corpus reproduction revision
 - Split generic discovery into primary-venue base, preprint supplement, and
   outside-primary contextual outputs.
 - Prevented outside-primary works from entering the technical review queue.
-- Strengthened I to require a materially distinguishable integrated framework.
-- Added PPTIF as V=no/context-only; no technical-quality adjudication required.
+- Strengthened F to require a materially distinguishable integrated framework.
+- Added PPTIF as R=no/context-only; no technical-quality adjudication required.
 - Added SHARK to the frozen snapshot, bringing it from 57 to 58 works.
 - Added SHARK to boundary-recall tests.
 - Added methodology-manifest and combined candidate-ledger export.
