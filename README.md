@@ -15,36 +15,36 @@ treating venue as irrelevant.
 
 For a candidate `w`:
 
-`E(w) = V(w) AND C(w) AND T(w) AND I(w) AND A(w) AND D(w)`.
+`E(w) = C(w) AND R(w) AND A(w) AND F(w) AND T(w) AND S(w)`.
 
-- `V` — **admissible publication route.** A peer-reviewed work must appear in
-  the frozen primary venue universe in `config.yaml`. Public preprints have a
-  separate supplementation route. Peer-reviewed works outside the primary
-  universe remain contextual literature rather than separate counted entries.
 - `C` — **cryptographic privacy.** The work performs private inference using
   cryptographic computation such as HE/FHE, MPC/secret sharing, FSS, GC/OT, or
   a combination thereof.
-- `T` — **substantive transformer instantiation.** The framework is technically
-  developed, instantiated, or evaluated end-to-end on a transformer workload.
-  The underlying technique need not have originated specifically for
-  transformers if its integration materially changes private transformer
-  inference.
-- `I` — **integrated and materially distinguishable private-inference
+- `R` — **recognized publication venue.** A peer-reviewed work must appear in
+  the frozen primary venue universe in `config.yaml`. Public preprints have a
+  separate supplementation route. Peer-reviewed works outside the primary
+  universe remain contextual literature rather than separate counted entries.
+- `A` — **analyzability.** Public technical detail is sufficient to identify
+  the private computation, deployment/threat model, main techniques, and
+  taxonomy placement.
+- `F` — **integrated and materially distinguishable private-inference
   framework.** The work introduces or materially adapts a protocol,
   cryptographic representation, crypto-ML architecture, or execution mechanism
   and integrates that change into transformer private inference. Straightforward
   composition of existing building blocks, reproduction, parameter/configuration
   variants, and implementation shortcuts that do not materially change the
   private-inference construction are context-only.
-- `A` — **analyzability.** Public technical detail is sufficient to identify
-  the private computation, deployment/threat model, main techniques, and
-  taxonomy placement.
-- `D` — **date/version/deduplication.** The work lies within the frozen release
+- `T` — **substantive transformer instantiation.** The framework is technically
+  developed, instantiated, or evaluated end-to-end on a transformer workload.
+  The underlying technique need not have originated specifically for
+  transformers if its integration materially changes private transformer
+  inference.
+- `S` — **Selection window, versioning, and deduplication.** The work lies within the frozen release
   window and represents one distinct framework counted once.
 
 There is no grandfathering: current rows remain subject to the same rule.
 
-## Why `V` exists
+## Why `R` exists
 
 The SoK does not claim to census every web-accessible paper containing
 "transformer" and "MPC." It systematizes a declared research literature
@@ -67,11 +67,11 @@ short/acronym aliases (e.g., `ICML`, `NDSS`, `AAAI`) match only when the entire
 normalized venue field equals that alias. Reverse substring matching is
 forbidden. Thus `ICML` is admissible, while `ICML Workshop on ...` is not;
 generic strings such as `IEEE`, `Security`, or `International Conference`
-cannot satisfy `V`.
+cannot satisfy `R`.
 
 Public preprints are treated separately because publication lag would otherwise
 systematically omit recent technical work. A preprint is not automatically
-included: it must still satisfy C/T/I/A/D and be a materially distinguishable
+included: it must still satisfy CRAFTS and be a materially distinguishable
 framework.
 
 ## Current studied snapshot
@@ -92,9 +92,9 @@ Recorded boundary cases include:
   an integrated actively secure FSS inference framework evaluated on
   transformer inference.
 - **FastQuery: context-only.** It is an embedding-table component rather than a
-  separate integrated framework (`I=no`).
+  separate integrated framework (`F=no`).
 - **PPTIF: context-only.** IEEE Access is outside the frozen primary venue
-  universe (`V=no`); no paper-specific technical-quality adjudication is needed.
+  universe (`R=no`); no paper-specific technical-quality adjudication is needed.
 
 ## Freeze dates
 
@@ -117,7 +117,7 @@ The scripts do not scrape Google Scholar because it has no stable public API
 appropriate for a reproducibility artifact. Chen et al. is used as an
 independent survey/citation seed, not as an eligibility authority.
 
-Set `OPENALEX_API_KEY` if available.
+Set `OPENALEX_API_KEY` in `config.yaml` if available.
 
 ## Pipeline
 
@@ -142,8 +142,8 @@ Set `OPENALEX_API_KEY` if available.
 4. `04_apply_audit.py`
    - matches live candidates to the frozen snapshot;
    - applies adjudicated boundary decisions where available;
-   - puts unmatched `V=yes` candidates into the human C/T/I/A/D review queue.
-   - `V=no` works never enter this technical review queue.
+   - puts unmatched `R=yes` candidates into the human CAFTS review queue.
+   - `R=no` works never enter this technical review queue.
 
 5. `05_recall_check.py`
    - reports row-by-row recovery of the 58-work studied snapshot;
@@ -155,7 +155,7 @@ Set `OPENALEX_API_KEY` if available.
 
 7. `07_export_manifest.py`
    - exports the exact frozen venue universe, queries, survey seeds, freeze
-     dates, and V rule to `07_methodology_manifest.json`;
+     dates, and R rule to `07_methodology_manifest.json`;
    - combines matched, review-queue, and contextual records into
      `07_candidate_ledger.csv`.
 
@@ -174,19 +174,19 @@ pip install -r requirements.txt
 Current revision:
 
 ```bash
-python run_all.py --freeze current_revision --require-boundary-recall
+python run_all.py --freeze current_revision
 ```
 
 Earlier rebuttal freeze:
 
 ```bash
-python run_all.py --freeze rebuttal_freeze --require-boundary-recall
+python run_all.py --freeze rebuttal_freeze
 ```
 
 Optional exact-title metadata repair:
 
 ```bash
-python run_all.py --freeze current_revision --require-boundary-recall --metadata-repair
+python run_all.py --freeze current_revision --metadata-repair
 ```
 
 ## Main outputs
@@ -201,8 +201,8 @@ python run_all.py --freeze current_revision --require-boundary-recall --metadata
 - `artifacts/03_candidates_dedup.csv` — admissible-route deduplicated pool.
 - `artifacts/03_contextual_outside_primary.csv` — contextual deduplicated pool.
 - `artifacts/04_matched_snapshot_candidates.csv` — recovered studied works.
-- `artifacts/04_new_review_queue.csv` — unmatched `V=yes` works requiring
-  C/T/I/A/D screening.
+- `artifacts/04_new_review_queue.csv` — unmatched `R=yes` works requiring
+  CAFTS screening.
 - `artifacts/05_recall_report.csv` and `05_recall_summary.json` — recovery.
 - `artifacts/06_metadata_repair.csv` — optional metadata-only repair.
 - `artifacts/07_methodology_manifest.json` — exact declared search universe.
@@ -215,9 +215,9 @@ metadata corrections, and broader recall queries can produce additional works.
 The scripts therefore separate:
 
 1. **discovery** — how a record was found;
-2. **publication-route eligibility (`V`)** — whether it belongs to the declared
+2. **publication-route eligibility (`R`)** — whether it belongs to the declared
    literature universe;
-3. **technical eligibility (`C/T/I/A/D`)** — whether it is a counted framework;
+3. **technical eligibility (`CAFTS`)** — whether it is a counted framework;
 4. **analytical emphasis** — how much space the SoK gives an included work.
 
 The invariant is therefore:
