@@ -1,227 +1,118 @@
-# SoK Transformer Corpus Reproduction Scripts
+# SoK: Private Transformer Inference Across Systems, Models, and Cryptography
 
-This package implements the corpus rule used by the current manuscript:
+[![Paper](https://img.shields.io/badge/Full_Version-Cryptology_ePrint_2026%2F2005-blue)](https://eprint.iacr.org/2026/2005) [![Reproduction](https://img.shields.io/badge/Artifact-README-orange)](reproduction.md)
 
-**frozen publication universe -> uniform technical eligibility -> auditable supplementation**
+Private transformer inference seeks to run models on sensitive inputs while protecting information such as user queries and model parameters. This repository accompanies our paper, **[SoK: Private Transformer Inference Across Systems, Models, and Cryptography](https://eprint.iacr.org/2026/2005)**, and collects research on how to make privacy-preserving transformer inference practical, secure, and scalable.
 
-Operationally, this retains the manuscript's three-stage presentation:
+Whether you are new to the area, comparing protocol designs, or looking for research directions, **start with the curated reading list here**. The repository also retains the [artifact reproduction guide](reproduction.md) from the original README.
 
-**base census -> auditable eligibility screening -> auditable supplementation**
+## Contents
+- [Reading List](#reading-list)
+    - [2PC Interactive](#2pc-interactive)
+    - [2PC Noninteractive](#2pc-noninteractive)
+    - [(2+1)PC](#21pc)
+    - [3+PC](#3pc)
+- [Contributing](#contributing)
+- [Citation](#citation)
 
-but makes the publication route an explicit eligibility predicate rather than
-treating venue as irrelevant.
+## Reading List
+To help readers navigate the literature, we organize the papers by security model, making it easier to identify and compare approaches with different security assumptions.
 
-## Eligibility rule
+### 2PC Interactive
+- THE-X: Privacy-preserving transformer inference with homomorphic encryption [[ACL (Findings) 2022]](https://aclanthology.org/2022.findings-acl.277/)
+- MPCViT: Searching for accurate and efficient MPC-friendly vision transformer with heterogeneous attention [[ICCV 2023]](https://ieeexplore.ieee.org/document/10376754) [[Code]](https://github.com/PKU-SEC-Lab/mpcvit)
+- Iron: Private inference on transformers [[NeurIPS 2022]](https://proceedings.neurips.cc/paper_files/paper/2022/hash/64e2449d74f84e5b1a5c96ba7b3d308e-Abstract-Conference.html)
+- Primer: Fast private transformer inference on encrypted data [[DAC 2023]](https://ieeexplore.ieee.org/document/10247719/)
+- LLMs can understand encrypted prompt: Towards privacy-computing friendly transformers [[arXiv 2305.18396]](https://arxiv.org/abs/2305.18396) [[Code]](https://github.com/privateLLM001/Private-LLM-Inference)
+- CipherGPT: Secure two-party GPT inference [[TDSC 2026]](https://ieeexplore.ieee.org/document/11408887)
+- East: Efficient and accurate secure inference framework for transformer [[TSC 2025]](https://ieeexplore.ieee.org/abstract/document/11027321)
+- PriViT: Vision transformers for private inference [[TMLR 2024]](https://openreview.net/forum?id=3CmPvcYJnm)
+- BumbleBee: Secure two-party inference framework for large transformers [[NDSS 2025]](https://www.ndss-symposium.org/ndss-paper/bumblebee-secure-two-party-inference-framework-for-large-transformers/) [[Code]](https://github.com/AntCPLab/OpenBumbleBee)
+- BOLT: Privacy-preserving, accurate and efficient inference for transformers [[S&P 2024]](https://ieeexplore.ieee.org/document/10646705) [[Code]](https://github.com/cmu-cryptosystems/BOLT)
+- CipherFormer: Efficient transformer private inference with low round complexity [[CSCWD 2024]](https://ieeexplore.ieee.org/document/10580655)
+- A new PPML paradigm for quantized models [[NDSS 2025]](https://www.ndss-symposium.org/ndss-paper/a-new-ppml-paradigm-for-quantized-models/)
+- SecureGPT: A framework for multi-party privacy-preserving transformer inference in GPT [[TIFS 2024]](https://ieeexplore.ieee.org/document/10680647)
+- Nimbus: Secure and efficient two-party inference for transformers [[NeurIPS (Poster) 2024]](https://openreview.net/forum?id=G7QS68ICPJ&noteId=2NnVvyoDb4) [[Code]](https://github.com/secretflow/spu/tree/nimbus)
+- PrivCirNet: Efficient private inference via block circulant transformation [[NeurIPS (Poster) 2024]](https://openreview.net/forum?id=VPSx3n6ICE) [[Code]](https://github.com/Tianshi-Xu/PrivCirNet)
+- Accelerating private large transformers inference through fine-grained collaborative computation [[TIFS 2025]](https://ieeexplore.ieee.org/document/11059953/)
+- MPCache: MPC-friendly KV cache eviction for efficient private large language model inference [[NeurIPS (Poster) 2025]](https://openreview.net/forum?id=kd6hcHUl9C) [[Code]](https://github.com/zwxandy/MPCache)
+- CipherPrune: Efficient and scalable private transformer inference [[ICLR (Poster) 2025]](https://openreview.net/forum?id=mUMvr33FTu) [[Code]](https://github.com/UCF-Lou-Lab-PET/cipher-prune-inference)
+- An efficient private GPT never autoregressively decodes [[ICML (Poster) 2025]](https://openreview.net/forum?id=On7Ffq7Qde)
+- Breaking the layer barrier: Remodeling private transformer inference with hybrid CKKS and MPC [[Usenix Security 2025]](https://www.usenix.org/conference/usenixsecurity25/presentation/xu-tianshi) [[Code]](https://github.com/best-orange/blb)
+- PrivTF: Efficient and privacy-preserving transformer inference with optimized protocols for secure NLP [[Trans. Netw. Sci. Eng. 2025]](https://ieeexplore.ieee.org/document/11150591/)
+- CryptoMoE: Privacy-preserving and scalable mixture of experts inference via balanced expert routing [[NeurIPS (Poster) 2025]](https://openreview.net/forum?id=8pEqukyGrj) [[Code]](https://github.com/PKU-SEC-Lab/CryptoMoE)
+- SecMoE: Communication-efficient secure MoE inference via select-then-compute [[AAAI 2026]](https://ojs.aaai.org/index.php/AAAI/article/view/39721)
+- PCFormer: Accelerating privacy-preserving transformer inference by partition and combination [[AAAI 2026]](https://ojs.aaai.org/index.php/AAAI/article/view/40033)
+- Privacy-friendly adaptation of vision transformers for communication and latency efficient private inference [[WWW 2026]](https://dl.acm.org/doi/10.1145/3774904.3792211)
+- SMASH: Scalable maliciously secure hybrid multi-party computation framework for privacy-preserving large language models [[Usenix Security 2026]](https://www.usenix.org/conference/usenixsecurity26/presentation/lv) [[Code]](https://zenodo.org/records/18494350)
 
-For a candidate `w`:
+### 2PC Noninteractive
+- Converting transformers to polynomial form for secure inference over homomorphic encryption [[ICML (Poster) 2024]](https://proceedings.mlr.press/v235/zimerman24a.html)
+- Secure transformer inference made non-interactive [[NDSS 2025]](https://www.ndss-symposium.org/ndss-paper/secure-transformer-inference-made-non-interactive/) [[Code]](https://github.com/zju-abclab/NEXUS)
+- Transformer-based language models and homomorphic encryption: An intersection with BERT-tiny [[IWSPA@CODASPY 2024]](https://dl.acm.org/doi/10.1145/3643651.3659893) [[Code]](https://github.com/lorenzorovida/FHE-BERT-Tiny)
+- Powerformer: Efficient and high-accuracy privacy-preserving language model with homomorphic encryption [[ACL 2025]](https://aclanthology.org/2025.acl-long.543/) [[Code]](https://github.com/thrudgelmir/Powerformer)
+- Encryption-friendly LLM architecture [[ICLR (Poster) 2025]](https://openreview.net/forum?id=pbre0HKsfE) [[Code]](https://github.com/Encryption-friendly/Encryption-friendly_LLM_Architecture)
+- THOR: Secure transformer inference with homomorphic encryption [[CCS 2025]](https://dl.acm.org/doi/10.1145/3719027.3765150)
+- EncryptedLLM: Privacy-preserving large language model inference via GPU-accelerated fully homomorphic encryption [[ICML (Poster) 2025]](https://proceedings.mlr.press/v267/de-castro25a.html) [[Code]](https://github.com/leodec/openfhe-gpu-public)
+- MOAI: Module-optimizing architecture for non-interactive secure transformer inference [[ICLR (Poster) 2026]](https://openreview.net/pdf?id=qJn4HtTzhH) [[Code-CPU]](https://github.com/dtc2025ag/MOAI) [[Code-GPU]](https://github.com/dtc2025ag/MOAI_GPU)
+- ENSI: Efficient non-interactive secure inference for large language models [[arXiv 2509.09424]](https://arxiv.org/abs/2509.09424)
+- Cachemir: Fully homomorphic encrypted inference of generative large language model with KV cache [[arXiv 2602.11470]](https://arxiv.org/abs/2509.09424) [[Code]](https://github.com/sugarhh/ENSI)
+- Euston: Efficient and user-friendly secure transformer inference with non-interactivity [[S&P 2026]](https://ieeexplore.ieee.org/document/11573477) [[Code]](https://github.com/FLL-Lab/Euston)
 
-`E(w) = C(w) AND R(w) AND A(w) AND F(w) AND T(w) AND S(w)`.
+### (2+1)PC
+- MPCFormer: Fast, performant and private transformer inference with MPC [[ICLR 2023]](https://openreview.net/forum?id=CWmvjOEhgH-) [[Code]](https://github.com/DachengLi1/MPCFormer)
+- RNA-ViT: Reduced-dimension approximate normalized attention vision transformers for latency efficient private inference [[ICCAD 2023]](https://ieeexplore.ieee.org/document/10323702)
+- MERGE: Fast private text generation [[AAAI 2024]](https://ojs.aaai.org/index.php/AAAI/article/view/29964) [[Code]](https://github.com/liangzid/MERGE)
+- SIGMA: Secure GPT inference with function secret sharing [[PoPETS 2024]](https://petsymposium.org/popets/2024/popets-2024-0107.php) [[Code]](https://github.com/mpc-msri/EzPC/tree/master/GPU-MPC)
+- SAL-ViT: Towards latency efficient private inference on ViT using selective attention search with a learnable softmax approximation [[ICCV 2023]](https://ieeexplore.ieee.org/document/10377720/)
+- SecFormer: Fast and accurate privacy-preserving inference for transformer models via SMPC [[ACL (Findings) 2024]](https://aclanthology.org/2024.findings-acl.790/) [[Code]](https://github.com/jinglong696/SecFormer)
+- PermLLM: Private inference of large language models within 3 seconds under WAN [[arXiv 2405.18744]](https://arxiv.org/abs/2405.18744)
+- MPC-minimized secure LLM inference [[arXiv 2408.03561]](https://arxiv.org/abs/2408.03561)
+- SHAFT: Secure, handy, accurate, and fast transformer inference [[NDSS 2025]](https://eprint.iacr.org/2025/2324) [[Code]](https://github.com/andeskyl/SHAFT)
+- Fission: Distributed privacy-preserving large language model inference [[CNS 2025]](https://ieeexplore.ieee.org/document/11194960)
+- SHARK: Actively secure inference using function secret sharing [[S&P 2025]](https://ieeexplore.ieee.org/document/11023349/) [[Code]](https://github.com/kanav99/shark)
+- Comet: Accelerating private inference for large language model by predicting activation sparsity [[S&P 2025]](https://ieeexplore.ieee.org/document/11023441)
+- CryptPEFT: Efficient and private neural network inference via parameter-efficient fine-tuning [[NDSS 2026]](https://www.ndss-symposium.org/ndss-paper/cryptpeft-efficient-and-private-neural-network-inference-via-parameter-efficient-fine-tuning/) [[Code]](https://github.com/Saisai-Xia/CryptPEFT)
+- Secure outlier-aware large language model inference [[ICLR (Poster) 2026]](https://openreview.net/forum?id=Tmrjxq4d7w)
+- FuseFSS: Efficient secure LLM inference with function secret sharing [[ICML 2026]](https://openreview.net/forum?id=WpUpj8DrVB)
 
-- `C` — **cryptographic privacy.** The work performs private inference using
-  cryptographic computation such as HE/FHE, MPC/secret sharing, FSS, GC/OT, or
-  a combination thereof.
-- `R` — **recognized publication venue.** A peer-reviewed work must appear in
-  the frozen primary venue universe in `config.yaml`. Public preprints have a
-  separate supplementation route. Peer-reviewed works outside the primary
-  universe remain contextual literature rather than separate counted entries.
-- `A` — **analyzability.** Public technical detail is sufficient to identify
-  the private computation, deployment/threat model, main techniques, and
-  taxonomy placement.
-- `F` — **integrated and materially distinguishable private-inference
-  framework.** The work introduces or materially adapts a protocol,
-  cryptographic representation, crypto-ML architecture, or execution mechanism
-  and integrates that change into transformer private inference. Straightforward
-  composition of existing building blocks, reproduction, parameter/configuration
-  variants, and implementation shortcuts that do not materially change the
-  private-inference construction are context-only.
-- `T` — **substantive transformer instantiation.** The framework is technically
-  developed, instantiated, or evaluated end-to-end on a transformer workload.
-  The underlying technique need not have originated specifically for
-  transformers if its integration materially changes private transformer
-  inference.
-- `S` — **Selection window, versioning, and deduplication.** The work lies within the frozen release
-  window and represents one distinct framework counted once.
+### 3+PC
+- PUMA: Secure inference of LLaMA-7B in five minutes [[Security and Safety 2025]](https://sands.edpsciences.org/articles/sands/full_html/2025/01/sands20250020/sands20250020.html) [[Code]](https://github.com/AntCPLab/puma_benchmarks)
+- Privformer: Privacy-preserving transformer with MPC [[EuroS&P 2023]](https://ieeexplore.ieee.org/document/10190506/)
+- Ditto: Quantization-aware secure inference of transformers upon MPC [[ICML (Poster), 2024]](https://proceedings.mlr.press/v235/wu24d.html) [[Code]](https://github.com/secretflow/spu/tree/ditto_icml24)
+- Privacy-preserving inference for quantized BERT models [[arXiv 2508.01636]](https://arxiv.org/abs/2508.01636)
+- Mosformer: Maliciously secure three-party inference framework for large transformers [[CCS 2025]](https://dl.acm.org/doi/10.1145/3719027.3765028) [[Code]](https://github.com/XidianNSS/Mosformer)
+- PrivMLLM: Efficient three-party multimodal large language model secure inference supported prompt privacy [[ICNP 2025]](https://ieeexplore.ieee.org/document/11192338)
 
-There is no grandfathering: current rows remain subject to the same rule.
+## Contributing
+We welcome suggestions that make this list more useful to the research community:
 
-## Why `R` exists
+1. Check [`links.md`](links.md) to avoid duplicate entries.
+2. [Open an issue](https://github.com/andeskyl/SoK-PPLLM/issues) to propose a missing paper, broken link, correction, or new relevant resource; alternatively, submit a pull request.
+3. For a paper suggestion, please include its **title, authors, year, paper URL**, and, if available, **venue and code/artifact URL**. A short note explaining its relevance to private transformer inference is helpful.
 
-The SoK does not claim to census every web-accessible paper containing
-"transformer" and "MPC." It systematizes a declared research literature
-universe and then uses supplementation to repair recall within that scope.
+Please prioritize work directly pertinent to **cryptographic private inference of transformers and large language models**. Broader privacy-preserving machine learning references are welcome when they clarify foundational methods or context.
 
-`primary_venues` in `config.yaml` is a positive allowlist covering the
-security/privacy/cryptography, AI/ML/NLP/CV, and systems/architecture venues
-used by the counted corpus. It is fixed before screening individual candidates.
+## Citation
+If you find our papers helpful for your research, please consider citing them:
 
-This is **not** an author-, institution-, citation-, or paper-by-paper prestige
-test. Broad-scope peer-reviewed outlets outside the frozen universe are kept as
-contextual literature. `IEEE Access` is recorded as an explicit diagnostic
-example in `context_only_venue_examples`; consequently PPTIF is `V=no` and is
-not sent to technical C/T/I/A screening. See
-`data/boundary_decisions.csv`.
-
-Venue matching is deliberately conservative. Full canonical venue names may be
-matched inside bibliographic strings such as `Proceedings of the ...`, but
-short/acronym aliases (e.g., `ICML`, `NDSS`, `AAAI`) match only when the entire
-normalized venue field equals that alias. Reverse substring matching is
-forbidden. Thus `ICML` is admissible, while `ICML Workshop on ...` is not;
-generic strings such as `IEEE`, `Security`, or `International Conference`
-cannot satisfy `R`.
-
-Public preprints are treated separately because publication lag would otherwise
-systematically omit recent technical work. A preprint is not automatically
-included: it must still satisfy CRAFTS and be a materially distinguishable
-framework.
-
-## Current studied snapshot
-
-`data/studied_snapshot.csv` contains **58 frameworks** in the current summary
-table. PriViT, PrivCirNet, and SHARK each appear exactly once.
-
-Recorded boundary cases include:
-
-- **PriViT: include.** Its selective replacement mechanism materially adapts
-  the crypto-ML architecture even though it is close to MPCViT.
-- **PrivCirNet: include.** Block-circulant weights are integrated into an
-  HE-based protocol/network co-design and evaluated on ViT.
-- **PPML-Quantized: include.** Transformer-specific invention is not required;
-  its quantized private-inference paradigm is substantively instantiated on
-  transformer models.
-- **SHARK: include.** It is in the frozen primary venue universe and provides
-  an integrated actively secure FSS inference framework evaluated on
-  transformer inference.
-- **FastQuery: context-only.** It is an embedding-table component rather than a
-  separate integrated framework (`F=no`).
-- **PPTIF: context-only.** IEEE Access is outside the frozen primary venue
-  universe (`R=no`); no paper-specific technical-quality adjudication is needed.
-
-## Freeze dates
-
-Two dates are encoded:
-
-- `current_revision`: 2022-01-01 through **2026-06-30**.
-- `rebuttal_freeze`: 2022-01-01 through **2026-03-31**.
-
-Do not mix statistics from the two freezes.
-
-## Data sources
-
-The live scripts use:
-
-- **OpenAlex** for title/abstract/metadata search and citation graph;
-- **DBLP** for independent publication-metadata search;
-- reference/citation expansion from concurrent surveys and SoKs.
-
-The scripts do not scrape Google Scholar because it has no stable public API
-appropriate for a reproducibility artifact. Chen et al. is used as an
-independent survey/citation seed, not as an eligibility authority.
-
-Set `OPENALEX_API_KEY` in `config.yaml` if available.
-
-## Pipeline
-
-1. `01_discover_base.py`
-   - runs the frozen generic queries;
-   - preserves every raw hit in `01_base_raw.csv`;
-   - sends only primary-venue hits to `01_base_candidates.csv`;
-   - sends public preprints to the separate
-     `01_preprint_supplement_candidates.csv`;
-   - preserves all other hits in `01_outside_primary_context.csv`.
-
-2. `02_supplement.py`
-   - performs survey cross-checking and one-hop backward/forward citation
-     tracing;
-   - annotates every hit with its publication route;
-   - preserves outside-primary results as context rather than promoting them.
-
-3. `03_dedupe.py`
-   - deduplicates the admissible-route candidate pool;
-   - separately deduplicates outside-primary contextual literature.
-
-4. `04_apply_audit.py`
-   - matches live candidates to the frozen snapshot;
-   - applies adjudicated boundary decisions where available;
-   - puts unmatched `R=yes` candidates into the human CAFTS review queue.
-   - `R=no` works never enter this technical review queue.
-
-5. `05_recall_check.py`
-   - reports row-by-row recovery of the 58-work studied snapshot;
-   - optionally requires independent recovery of PriViT, PrivCirNet, and SHARK.
-
-6. `06_metadata_repair.py`
-   - optionally resolves exact-title metadata for missed snapshot works;
-   - is explicitly marked `NOT_DISCOVERY`.
-
-7. `07_export_manifest.py`
-   - exports the exact frozen venue universe, queries, survey seeds, freeze
-     dates, and R rule to `07_methodology_manifest.json`;
-   - combines matched, review-queue, and contextual records into
-     `07_candidate_ledger.csv`.
-
-All API responses are cached under `artifacts/cache/`.
-
-## Install
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+[SoK'26](https://eprint.iacr.org/2026/2005)
+```bibtex
+@inproceedings{uss/KeiC27,
+    author    = {Andes Y. L. Kei and Sherman S. M. Chow},
+    title     = {{SoK}: {Private} Transformer Inference Across Systems, Models, and Cryptography},
+    booktitle = {{USENIX} Security Symposium},
+    year      = {2027},
+    note      = {To appear},
+}
 ```
 
-## Run
-
-Current revision:
-
-```bash
-python run_all.py --freeze current_revision
+[SHAFT](https://eprint.iacr.org/2025/2324)
+```bibtex
+@inproceedings{ndss/KeiC25,
+    author    = {Andes Y. L. Kei and Sherman S. M. Chow},
+    title     = {{SHAFT}: {Secure}, Handy, Accurate, and Fast Transformer Inference},
+    booktitle = {{NDSS}},
+    year      = {2025}
+}
 ```
-
-Earlier rebuttal freeze:
-
-```bash
-python run_all.py --freeze rebuttal_freeze
-```
-
-Optional exact-title metadata repair:
-
-```bash
-python run_all.py --freeze current_revision --metadata-repair
-```
-
-## Main outputs
-
-- `artifacts/01_base_raw.csv` — all generic-search hits.
-- `artifacts/01_base_candidates.csv` — primary-venue base census.
-- `artifacts/01_preprint_supplement_candidates.csv` — preprint route.
-- `artifacts/01_outside_primary_context.csv` — outside-primary generic hits.
-- `artifacts/02_supplement_raw.csv` — all citation/survey hits.
-- `artifacts/02_supplement_admissible.csv` — primary/preprint supplement hits.
-- `artifacts/02_supplement_outside_primary_context.csv` — contextual hits.
-- `artifacts/03_candidates_dedup.csv` — admissible-route deduplicated pool.
-- `artifacts/03_contextual_outside_primary.csv` — contextual deduplicated pool.
-- `artifacts/04_matched_snapshot_candidates.csv` — recovered studied works.
-- `artifacts/04_new_review_queue.csv` — unmatched `R=yes` works requiring
-  CAFTS screening.
-- `artifacts/05_recall_report.csv` and `05_recall_summary.json` — recovery.
-- `artifacts/06_metadata_repair.csv` — optional metadata-only repair.
-- `artifacts/07_methodology_manifest.json` — exact declared search universe.
-- `artifacts/07_candidate_ledger.csv` — combined auditable candidate ledger.
-
-## Interpretation
-
-A live bibliographic index is not a frozen corpus. Newly indexed records,
-metadata corrections, and broader recall queries can produce additional works.
-The scripts therefore separate:
-
-1. **discovery** — how a record was found;
-2. **publication-route eligibility (`R`)** — whether it belongs to the declared
-   literature universe;
-3. **technical eligibility (`CAFTS`)** — whether it is a counted framework;
-4. **analytical emphasis** — how much space the SoK gives an included work.
-
-The invariant is therefore:
-
-**discovery does not imply admission; outside-primary peer-reviewed literature
-remains contextual; preprints use the explicit supplementation route; and every
-admissible-route candidate is screened under the same technical rule.**
