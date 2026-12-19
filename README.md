@@ -56,7 +56,7 @@ To help readers navigate the literature, we organize the papers by security mode
 - EncryptedLLM: Privacy-preserving large language model inference via GPU-accelerated fully homomorphic encryption [[ICML (Poster) 2025]](https://proceedings.mlr.press/v267/de-castro25a.html) [[Code]](https://github.com/leodec/openfhe-gpu-public)
 - MOAI: Module-optimizing architecture for non-interactive secure transformer inference [[ICLR (Poster) 2026]](https://openreview.net/pdf?id=qJn4HtTzhH) [[Code-CPU]](https://github.com/dtc2025ag/MOAI) [[Code-GPU]](https://github.com/dtc2025ag/MOAI_GPU)
 - ENSI: Efficient non-interactive secure inference for large language models [[arXiv 2509.09424]](https://arxiv.org/abs/2509.09424)
-- Cachemir: Fully homomorphic encrypted inference of generative large language model with KV cache [[arXiv 2602.11470]](https://arxiv.org/abs/2509.09424) [[Code]](https://github.com/sugarhh/ENSI)
+- Cachemir: Fully homomorphic encrypted inference of generative large language model with KV cache [[arXiv 2602.11470]](https://arxiv.org/abs/2602.11470)
 - Euston: Efficient and user-friendly secure transformer inference with non-interactivity [[S&P 2026]](https://ieeexplore.ieee.org/document/11573477) [[Code]](https://github.com/FLL-Lab/Euston)
 
 ### (2+1)PC
