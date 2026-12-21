@@ -51,7 +51,7 @@ The papers are organized by **security model**, with the newest publications fir
 | [Iron: Private inference on transformers](https://proceedings.neurips.cc/paper_files/paper/2022/hash/64e2449d74f84e5b1a5c96ba7b3d308e-Abstract-Conference.html) | NeurIPS 2022 | — |
 | [THE-X: Privacy-preserving transformer inference with homomorphic encryption](https://aclanthology.org/2022.findings-acl.277/) | ACL Findings 2022 | — |
 
-[Back to reading list](#reading-list)
+[Back to contents](#contents)
 
 ### 2PC Noninteractive
 
@@ -72,7 +72,7 @@ The papers are organized by **security model**, with the newest publications fir
 | [Converting transformers to polynomial form for secure inference over homomorphic encryption](https://proceedings.mlr.press/v235/zimerman24a.html) | ICML 2024 | — |
 | [Transformer-based language models and homomorphic encryption: An intersection with BERT-tiny](https://dl.acm.org/doi/10.1145/3643651.3659893) | IWSPA@CODASPY 2024 | [Code](https://github.com/lorenzorovida/FHE-BERT-Tiny) |
 
-[Back to reading list](#reading-list)
+[Back to contents](#contents)
 
 ### (2+1)PC
 
@@ -95,7 +95,7 @@ The papers are organized by **security model**, with the newest publications fir
 | [RNA-ViT: Reduced-dimension approximate normalized attention vision transformers for latency efficient private inference](https://ieeexplore.ieee.org/document/10323702) | ICCAD 2023 | — |
 | [SAL-ViT: Towards latency efficient private inference on ViT using selective attention search with a learnable softmax approximation](https://ieeexplore.ieee.org/document/10377720/) | ICCV 2023 | — |
 
-[Back to reading list](#reading-list)
+[Back to contents](#contents)
 
 ### 3+PC
 
@@ -110,7 +110,7 @@ The papers are organized by **security model**, with the newest publications fir
 | [Ditto: Quantization-aware secure inference of transformers upon MPC](https://proceedings.mlr.press/v235/wu24d.html) | ICML 2024 | [Code](https://github.com/secretflow/spu/tree/ditto_icml24) |
 | [Privformer: Privacy-preserving transformer with MPC](https://ieeexplore.ieee.org/document/10190506/) | EuroS&P 2023 | — |
 
-[Back to reading list](#reading-list)
+[Back to contents](#contents)
 
 ## Contributing
 We welcome suggestions that make this list more useful to the research community:
@@ -119,6 +119,8 @@ We welcome suggestions that make this list more useful to the research community
 2. For a paper suggestion, please include its **title, authors, year, paper URL**, and, if available, **venue and code/artifact URL**. A short note explaining its relevance to private transformer inference is helpful.
 
 Please prioritize work directly pertinent to **cryptographic private inference of transformers and large language models**. Broader privacy-preserving machine learning references are welcome when they clarify foundational methods or context.
+
+[Back to contents](#contents)
 
 ## Related Resource and Citation
 
@@ -144,7 +146,7 @@ Our SoK examines private transformer inference across **systems, models, and cry
 
 **[Paper](https://eprint.iacr.org/2025/2324) | [Code](https://github.com/andeskyl/SHAFT)**
 
-Published at **NDSS 2025** and honored with the Distinguished Artifact Award, SHAFT is our privacy-preserving transformer inference framework. It introduces efficient protocols for key nonlinear operations, including **softmax and GELU**, while emphasizing accuracy, efficiency, and ease of deployment.
+Published at **NDSS 2025** and honored with the **Distinguished Artifact Award**, SHAFT is our privacy-preserving transformer inference framework. It introduces efficient protocols for key nonlinear operations, including **softmax and GELU**, while emphasizing accuracy, efficiency, and ease of deployment.
 
 ```bibtex
 @inproceedings{ndss/KeiC25,
@@ -154,3 +156,4 @@ Published at **NDSS 2025** and honored with the Distinguished Artifact Award, SH
     year      = {2025}
 }
 ```
+[Back to contents](#contents)
