@@ -22,6 +22,7 @@ The papers are organized by **security model**, with the newest publications fir
 
 | Paper | Venue | Code |
 | :--- | :--- | :--- |
+| **▾ SoK Corpus Freeze: Initial version available by June 30, 2026** | — | — |
 | [CipherGPT: Secure two-party GPT inference](https://ieeexplore.ieee.org/document/11408887) | TDSC 2026 | — |
 | [PCFormer: Accelerating privacy-preserving transformer inference by partition and combination](https://ojs.aaai.org/index.php/AAAI/article/view/40033) | AAAI 2026 | — |
 | [Privacy-friendly adaptation of vision transformers for communication and latency efficient private inference](https://dl.acm.org/doi/10.1145/3774904.3792211) | WWW 2026 | — |
@@ -55,12 +56,15 @@ The papers are organized by **security model**, with the newest publications fir
 
 | Paper | Venue | Code |
 | :--- | :--- | :--- |
+| [ROSETTA: Efficient and accurate privacy-preserving LLM decoding via hybrid CKKS/TFHE evaluation](https://dl.acm.org/doi/10.1145/3830454.3846549) | CCS 2026 | — |
+| **▾ SoK Corpus Freeze: Initial version available by June 30, 2026** | — | — |
 | [Cachemir: Fully homomorphic encrypted inference of generative large language model with KV cache](https://arxiv.org/abs/2602.11470) | arXiv 2602.11470 | — |
 | [Euston: Efficient and user-friendly secure transformer inference with non-interactivity](https://ieeexplore.ieee.org/document/11573477) | S&P 2026 | [Code](https://github.com/FLL-Lab/Euston) |
 | [MOAI: Module-optimizing architecture for non-interactive secure transformer inference](https://openreview.net/pdf?id=qJn4HtTzhH) | ICLR 2026 | [Code (CPU)](https://github.com/dtc2025ag/MOAI) · [Code (GPU)](https://github.com/dtc2025ag/MOAI_GPU) |
 | [EncryptedLLM: Privacy-preserving large language model inference via GPU-accelerated fully homomorphic encryption](https://proceedings.mlr.press/v267/de-castro25a.html) | ICML 2025 | [Code](https://github.com/leodec/openfhe-gpu-public) |
 | [Encryption-friendly LLM architecture](https://openreview.net/forum?id=pbre0HKsfE) | ICLR 2025 | [Code](https://github.com/Encryption-friendly/Encryption-friendly_LLM_Architecture) |
 | [ENSI: Efficient non-interactive secure inference for large language models](https://arxiv.org/abs/2509.09424) | arXiv 2509.09424 | — |
+| [Tricycle: Private transformer inference with tricyclic encodings](https://dl.acm.org/doi/10.1145/3830454.3846818) | CCS 2026 | — |
 | [Powerformer: Efficient and high-accuracy privacy-preserving language model with homomorphic encryption](https://aclanthology.org/2025.acl-long.543/) | ACL 2025 | [Code](https://github.com/thrudgelmir/Powerformer) |
 | [Secure transformer inference made non-interactive](https://www.ndss-symposium.org/ndss-paper/secure-transformer-inference-made-non-interactive/) | NDSS 2025 | [Code](https://github.com/zju-abclab/NEXUS) |
 | [THOR: Secure transformer inference with homomorphic encryption](https://dl.acm.org/doi/10.1145/3719027.3765150) | CCS 2025 | — |
@@ -75,6 +79,7 @@ The papers are organized by **security model**, with the newest publications fir
 | :--- | :--- | :--- |
 | [CryptPEFT: Efficient and private neural network inference via parameter-efficient fine-tuning](https://www.ndss-symposium.org/ndss-paper/cryptpeft-efficient-and-private-neural-network-inference-via-parameter-efficient-fine-tuning/) | NDSS 2026 | [Code](https://github.com/Saisai-Xia/CryptPEFT) |
 | [FuseFSS: Efficient secure LLM inference with function secret sharing](https://openreview.net/forum?id=WpUpj8DrVB) | ICML 2026 | — |
+| [SPRINT: Scalable secure & differentially private inference for transformers](https://petsymposium.org/popets/2026/popets-2026-0008.php) | PoPETs 2026 | [Code](https://github.com/SAP/sprint) |
 | [Secure outlier-aware large language model inference](https://openreview.net/forum?id=Tmrjxq4d7w) | ICLR 2026 | — |
 | [Comet: Accelerating private inference for large language model by predicting activation sparsity](https://ieeexplore.ieee.org/document/11023441) | S&P 2025 | — |
 | [Fission: Distributed privacy-preserving large language model inference](https://ieeexplore.ieee.org/document/11194960) | CNS 2025 | — |
@@ -95,6 +100,8 @@ The papers are organized by **security model**, with the newest publications fir
 
 | Paper | Venue | Code |
 | :--- | :--- | :--- |
+| [Efficient three-party function secret sharing for secure transformer inference](https://arxiv.org/abs/2612.16294) | arXiv 2612.16294 | [Code](https://github.com/FLL-jyz/3PC-FSS-for-STI) |
+| **▾ SoK Corpus Freeze: Initial version available by June 30, 2026** | — | — |
 | [Mosformer: Maliciously secure three-party inference framework for large transformers](https://dl.acm.org/doi/10.1145/3719027.3765028) | CCS 2025 | [Code](https://github.com/XidianNSS/Mosformer) |
 | [Privacy-preserving inference for quantized BERT models](https://arxiv.org/abs/2508.01636) | arXiv 2508.01636 | — |
 | [PrivMLLM: Efficient three-party multimodal large language model secure inference supported prompt privacy](https://ieeexplore.ieee.org/document/11192338) | ICNP 2025 | — |
@@ -136,7 +143,7 @@ Our SoK examines private transformer inference across **systems, models, and cry
 
 **[Paper](https://eprint.iacr.org/2025/2324) | [Code](https://github.com/andeskyl/SHAFT)**
 
-Published at **NDSS 2025**, SHAFT is our privacy-preserving transformer inference framework. It introduces efficient protocols for key nonlinear operations, including **softmax and GELU**, while emphasizing accuracy, efficiency, and ease of deployment.
+Published at **NDSS 2025** and honored with the Distinguished Artifact Award, SHAFT is our privacy-preserving transformer inference framework. It introduces efficient protocols for key nonlinear operations, including **softmax and GELU**, while emphasizing accuracy, efficiency, and ease of deployment.
 
 ```bibtex
 @inproceedings{ndss/KeiC25,
