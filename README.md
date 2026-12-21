@@ -22,6 +22,7 @@ The papers are organized by **security model**, with the newest publications fir
 
 | Paper | Venue | Code |
 | :--- | :--- | :--- |
+| [Chameleon: Compute in HE, Re-encode via MPC for private transformer inference](https://arxiv.org/abs/2612.11328) | arXiv 2612.11328 | — |
 | **▾ SoK Corpus Freeze: Initial version available by June 30, 2026** | — | — |
 | [CipherGPT: Secure two-party GPT inference](https://ieeexplore.ieee.org/document/11408887) | TDSC 2026 | — |
 | [PCFormer: Accelerating privacy-preserving transformer inference by partition and combination](https://ojs.aaai.org/index.php/AAAI/article/view/40033) | AAAI 2026 | — |
